@@ -1,0 +1,444 @@
+<Window x:Class="AntigravityAccountManager.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding Strings.AppTitle}"
+        Icon="pack://application:,,,/Resources/app.ico"
+        Height="600" Width="940" MinHeight="500" MinWidth="780"
+        Background="#F6F8FA"
+        FontFamily="Segoe UI" FontSize="13"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style x:Key="CardBorder" TargetType="Border">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#D0D7DE" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="14" />
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#0969DA" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#0969DA" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="14,6" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#0550AE" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="Foreground" Value="#24292F" />
+            <Setter Property="BorderBrush" Value="#D0D7DE" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F3F4F6" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+            <Setter Property="Foreground" Value="#CF222E" />
+            <Setter Property="BorderBrush" Value="#F1BFC3" />
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="8,5" />
+            <Setter Property="BorderBrush" Value="#D0D7DE" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#D0D7DE" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="HorizontalGridLinesBrush" Value="#EAECEF" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="RowHeight" Value="34" />
+            <Setter Property="ColumnHeaderHeight" Value="34" />
+            <Setter Property="AlternatingRowBackground" Value="#FAFBFC" />
+        </Style>
+
+        <Style x:Key="SidebarTabItem" TargetType="TabItem">
+            <Setter Property="Padding" Value="14,10" />
+            <Setter Property="Margin" Value="0,2" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Foreground" Value="#57606A" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}" Margin="6,2">
+                            <ContentPresenter ContentSource="Header" VerticalAlignment="Center" HorizontalAlignment="Left" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#EBF3FF" />
+                                <Setter Property="Foreground" Value="#0969DA" />
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#F0F3F6" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+        <!-- Compact Top Header Bar -->
+        <Border DockPanel.Dock="Top" Background="#FFFFFF" BorderBrush="#D0D7DE" BorderThickness="0,0,0,1" Padding="16,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- Custom Brand Logo -->
+                    <Image Source="pack://application:,,,/Resources/app.ico" Width="30" Height="30" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality" />
+                    <StackPanel>
+                        <TextBlock Text="{Binding Strings.AppTitle}" FontSize="15" FontWeight="SemiBold" Foreground="#1F2328" />
+                        <TextBlock Text="{Binding Strings.AppSubtitle}" FontSize="11" Foreground="#57606A" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Client Selector + Live Status Pill + Language Switch -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Strings.ClientLabel}" Foreground="#57606A" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <ComboBox ItemsSource="{Binding AvailableClients}" SelectedItem="{Binding SelectedClientName}"
+                              Width="140" Padding="8,4" Margin="0,0,8,0" VerticalContentAlignment="Center" />
+                    <Border Background="#EEF4FF" BorderBrush="#C8DDFC" BorderThickness="1" CornerRadius="12" Padding="10,4" Margin="0,0,8,0">
+                        <TextBlock Text="{Binding PreflightBadgeText}" FontSize="12" FontWeight="SemiBold" Foreground="#0969DA" VerticalAlignment="Center" />
+                    </Border>
+                    <Button Content="{Binding Strings.PreflightButton}" Command="{Binding RunPreflightCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" />
+                    <Button Content="{Binding Strings.LanguageToggleLabel}" Command="{Binding ToggleLanguageCommand}" Style="{StaticResource SecondaryButton}" FontWeight="SemiBold" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Bottom Status Bar -->
+        <Border DockPanel.Dock="Bottom" Background="#FFFFFF" BorderBrush="#D0D7DE" BorderThickness="0,1,0,0" Padding="14,7">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding StatusMessage}" Foreground="#57606A" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="1" Text="{Binding Strings.TrayHint}" FontSize="11" Foreground="#8C959F" VerticalAlignment="Center" Margin="12,0,0,0" />
+            </Grid>
+        </Border>
+
+        <!-- Left Sidebar + Clean Content Area -->
+        <TabControl TabStripPlacement="Left" BorderThickness="0" Background="Transparent" Padding="0">
+            <TabControl.Resources>
+                <Style TargetType="TabPanel">
+                    <Setter Property="Width" Value="150" />
+                    <Setter Property="Background" Value="#FFFFFF" />
+                </Style>
+            </TabControl.Resources>
+
+            <!-- 1. Switch -->
+            <TabItem Header="{Binding Strings.TabSwitch}" Style="{StaticResource SidebarTabItem}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="16">
+                    <StackPanel>
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Strings.PreflightStatusTitle}" FontWeight="SemiBold" Foreground="#1F2328" Margin="0,0,0,4" />
+                                    <TextBlock Text="{Binding PreflightSummary}" Foreground="#57606A" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="{Binding Strings.RecheckButton}" Command="{Binding RunPreflightCommand}" Style="{StaticResource SecondaryButton}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Strings.SwitchActiveAccountTitle}" FontWeight="SemiBold" Foreground="#1F2328" Margin="0,0,0,8" />
+                                <WrapPanel VerticalAlignment="Center">
+                                    <ComboBox ItemsSource="{Binding Accounts}" SelectedItem="{Binding SelectedAccount}"
+                                              DisplayMemberPath="DisplayName" Width="250" Padding="8,5" Margin="0,0,8,6" />
+                                    <Button Content="{Binding Strings.SwitchAccountButton}" Command="{Binding SwitchAccountCommand}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,6" />
+                                    <Button Content="{Binding Strings.SwitchToNextButton}" Command="{Binding SwitchToNextAccountCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,6" />
+                                    <Button Content="{Binding Strings.CancelButton}" Command="{Binding CancelSwitchCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,0,6" />
+                                </WrapPanel>
+                                <TextBlock Text="{Binding SwitchOutcomeSummary}" Foreground="#24292F" Margin="0,8,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorder}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Strings.ManualRecoveryTitle}" FontWeight="SemiBold" Foreground="#57606A" Margin="0,0,0,6" />
+                                <ListBox ItemsSource="{Binding ManualRecoverySteps}" MinHeight="110" BorderBrush="#EAECEF" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 2. Accounts -->
+            <TabItem Header="{Binding Strings.TabAccounts}" Style="{StaticResource SidebarTabItem}">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <DataGrid ItemsSource="{Binding Accounts}" SelectedItem="{Binding SelectedAccount}"
+                              AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                              CanUserSortColumns="False" CanUserReorderColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding SortOrder}" Width="38">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding DataContext.Strings.ColOrder, RelativeSource={RelativeSource AncestorType=Window}}" /></DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding DisplayName}" Width="130">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding DataContext.Strings.ColLabel, RelativeSource={RelativeSource AncestorType=Window}}" /></DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding ExpectedAccountId}" Width="210">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding DataContext.Strings.ColExpectedAccount, RelativeSource={RelativeSource AncestorType=Window}}" /></DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridCheckBoxColumn Binding="{Binding IsActive}" Width="75">
+                                <DataGridCheckBoxColumn.HeaderTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding DataContext.Strings.ColActive, RelativeSource={RelativeSource AncestorType=Window}}" /></DataTemplate>
+                                </DataGridCheckBoxColumn.HeaderTemplate>
+                            </DataGridCheckBoxColumn>
+                            <DataGridTextColumn Binding="{Binding Note}" Width="*">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding DataContext.Strings.ColNote, RelativeSource={RelativeSource AncestorType=Window}}" /></DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Strings.CaptureTitle}" FontWeight="SemiBold" Foreground="#1F2328" Margin="0,0,0,8" />
+                            <WrapPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Strings.LabelField}" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#57606A" />
+                                <TextBox Text="{Binding NewAccountLabel, UpdateSourceTrigger=PropertyChanged}" Width="140" Margin="0,0,12,0" />
+                                <TextBlock Text="{Binding Strings.GoogleEmailField}" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#57606A" />
+                                <TextBox Text="{Binding NewAccountEmail, UpdateSourceTrigger=PropertyChanged}" Width="220" Margin="0,0,12,0" />
+                                <Button Content="{Binding Strings.CaptureButton}" Command="{Binding CaptureActiveAccountCommand}" Style="{StaticResource PrimaryButton}" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="2" Style="{StaticResource CardBorder}" Margin="0,10,0,0">
+                        <WrapPanel VerticalAlignment="Center">
+                            <Button Content="{Binding Strings.MoveUpButton}" Command="{Binding MoveAccountUpCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" />
+                            <Button Content="{Binding Strings.MoveDownButton}" Command="{Binding MoveAccountDownCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,12,0" />
+                            <TextBlock Text="{Binding Strings.LabelField}" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#57606A" />
+                            <TextBox Text="{Binding RenameLabel, UpdateSourceTrigger=PropertyChanged}" Width="100" Margin="0,0,6,0" />
+                            <Button Content="{Binding Strings.RenameButton}" Command="{Binding RenameAccountCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" />
+                            <TextBlock Text="{Binding Strings.NoteField}" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#57606A" />
+                            <TextBox Text="{Binding SelectedAccountNote, UpdateSourceTrigger=PropertyChanged}" Width="135" Margin="0,0,6,0" />
+                            <Button Content="{Binding Strings.SaveNoteButton}" Command="{Binding SaveNoteCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" />
+                            <Button Content="{Binding Strings.RemoveButton}" Command="{Binding RemoveAccountCommand}" Style="{StaticResource DangerButton}" />
+                        </WrapPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- 3. Backups -->
+            <TabItem Header="{Binding Strings.TabBackups}" Style="{StaticResource SidebarTabItem}">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <DataGrid ItemsSource="{Binding Backups}" SelectedItem="{Binding SelectedBackup}"
+                              AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding Id}" Width="165">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding DataContext.Strings.ColBackupId, RelativeSource={RelativeSource AncestorType=Window}}" /></DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding ClientName}" Width="115">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding DataContext.Strings.ColClient, RelativeSource={RelativeSource AncestorType=Window}}" /></DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding AntigravityVersion}" Width="65">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding DataContext.Strings.ColVer, RelativeSource={RelativeSource AncestorType=Window}}" /></DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Status}" Width="80">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding DataContext.Strings.ColStatus, RelativeSource={RelativeSource AncestorType=Window}}" /></DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridCheckBoxColumn Binding="{Binding IsLastKnownGood}" Width="115">
+                                <DataGridCheckBoxColumn.HeaderTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding DataContext.Strings.ColLkg, RelativeSource={RelativeSource AncestorType=Window}}" /></DataTemplate>
+                                </DataGridCheckBoxColumn.HeaderTemplate>
+                            </DataGridCheckBoxColumn>
+                            <DataGridTextColumn Binding="{Binding CreatedUtc, StringFormat=u}" Width="*">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding DataContext.Strings.ColCreated, RelativeSource={RelativeSource AncestorType=Window}}" /></DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <WrapPanel Grid.Row="1" Margin="0,12,0,0">
+                        <Button Content="{Binding Strings.VerifyBackupButton}" Command="{Binding VerifyBackupCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" />
+                        <Button Content="{Binding Strings.RestoreBackupButton}" Command="{Binding RestoreBackupCommand}" Style="{StaticResource PrimaryButton}" />
+                    </WrapPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- 4. Activity -->
+            <TabItem Header="{Binding Strings.TabActivity}" Style="{StaticResource SidebarTabItem}">
+                <Grid Margin="16">
+                    <DataGrid ItemsSource="{Binding Activity}" AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding StartedUtc, StringFormat=u}" Width="155">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding DataContext.Strings.ColStarted, RelativeSource={RelativeSource AncestorType=Window}}" /></DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding TargetProfileId}" Width="115">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding DataContext.Strings.ColTarget, RelativeSource={RelativeSource AncestorType=Window}}" /></DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding FinalState}" Width="105">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding DataContext.Strings.ColOutcome, RelativeSource={RelativeSource AncestorType=Window}}" /></DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding FailureCategory}" Width="125">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding DataContext.Strings.ColCategory, RelativeSource={RelativeSource AncestorType=Window}}" /></DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding RedactedSummary}" Width="*">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding DataContext.Strings.ColSummary, RelativeSource={RelativeSource AncestorType=Window}}" /></DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- 5. Settings -->
+            <TabItem Header="{Binding Strings.TabSettings}" Style="{StaticResource SidebarTabItem}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="16">
+                    <StackPanel>
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.ColumnSpan="2" Text="{Binding Strings.DetectedInstallTitle}" FontWeight="SemiBold" Foreground="#1F2328" Margin="0,0,0,8" />
+                                <TextBlock Grid.Row="1" Text="{Binding Strings.ClientLabel}" Foreground="#57606A" Margin="0,3" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding DetectedClient}" Margin="0,3" />
+                                <TextBlock Grid.Row="2" Text="{Binding Strings.VersionField}" Foreground="#57606A" Margin="0,3" />
+                                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding DetectedVersion}" Margin="0,3" />
+                                <TextBlock Grid.Row="3" Text="{Binding Strings.ExecutableField}" Foreground="#57606A" Margin="0,3" />
+                                <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding DetectedExecutable}" TextWrapping="Wrap" Margin="0,3" />
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorder}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.ColumnSpan="3" Text="{Binding Strings.LocalStorageTitle}" FontWeight="SemiBold" Foreground="#1F2328" Margin="0,0,0,8" />
+
+                                <TextBlock Grid.Row="1" Text="{Binding Strings.BackupDirField}" Foreground="#57606A" VerticalAlignment="Center" Margin="0,4" />
+                                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding BackupRootDirectory}" IsReadOnly="True" Margin="0,4,8,4" />
+                                <Button Grid.Row="1" Grid.Column="2" Content="{Binding Strings.OpenButton}" Command="{Binding OpenBackupFolderCommand}" Style="{StaticResource SecondaryButton}" Margin="0,4" />
+
+                                <TextBlock Grid.Row="2" Text="{Binding Strings.LogsDirField}" Foreground="#57606A" VerticalAlignment="Center" Margin="0,4" />
+                                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding DiagnosticsDirectory}" IsReadOnly="True" Margin="0,4,8,4" />
+                                <Button Grid.Row="2" Grid.Column="2" Content="{Binding Strings.OpenButton}" Command="{Binding OpenLogsFolderCommand}" Style="{StaticResource SecondaryButton}" Margin="0,4" />
+
+                                <TextBlock Grid.Row="3" Text="{Binding Strings.MaxBackupsField}" Foreground="#57606A" VerticalAlignment="Center" Margin="0,4" />
+                                <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding RetentionCount}" Width="80" HorizontalAlignment="Left" Margin="0,4" />
+
+                                <WrapPanel Grid.Row="4" Grid.Column="1" Margin="0,10,0,0">
+                                    <Button Content="{Binding Strings.SaveSettingsButton}" Command="{Binding SaveSettingsCommand}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" />
+                                    <Button Content="{Binding Strings.ApplyRetentionButton}" Command="{Binding ApplyRetentionCommand}" Style="{StaticResource SecondaryButton}" />
+                                </WrapPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

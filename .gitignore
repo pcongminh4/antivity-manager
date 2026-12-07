@@ -1,0 +1,19 @@
+# .NET build artifacts & local NuGet cache
+bin/
+obj/
+src/.nuget-packages/
+*.user
+*.suo
+.vs/
+
+# Sensitive local runtime data (never commit)
+*.db
+*.db-wal
+*.db-shm
+*.vscdb
+*.vscdb-wal
+*.vscdb-shm
+*.dpapi
+*.key
+*.jsonl
+*.lnk

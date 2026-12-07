@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>AntigravityAccountManager.PocCli</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AntigravityAccountManager.Core\AntigravityAccountManager.Core.csproj" />
+    <ProjectReference Include="..\AntigravityAccountManager.Infrastructure\AntigravityAccountManager.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
